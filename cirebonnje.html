@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cirebon Jeh - Wisata & Kuliner</title>
+    
+    <!-- Mengambil gaya desain (Tailwind CSS) secara otomatis -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Mengambil Font (Huruf) yang bagus -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Mengambil Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, .font-serif { font-family: 'Playfair Display', serif; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-700">
+
+    <!-- NAVBAR (MENU ATAS) -->
+    <nav class="bg-gradient-to-r from-amber-700 to-amber-600 text-white sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-cloud text-amber-200 text-2xl"></i>
+                    <span class="text-2xl font-bold tracking-wider font-serif">Cirebon<span class="text-amber-300">Jeh</span></span>
+                </div>
+                
+                <!-- Menu Desktop (Laptop) -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="hover:text-amber-200 transition">Beranda</a>
+                    <a href="#about" class="hover:text-amber-200 transition">Tentang</a>
+                    <a href="#wisata" class="hover:text-amber-200 transition">Wisata</a>
+                    <a href="#kuliner" class="hover:text-amber-200 transition">Kuliner</a>
+                    <a href="#contact" class="bg-white text-amber-700 px-4 py-1 rounded-full font-bold hover:bg-amber-100 transition shadow-sm">Kontak</a>
+                </div>
+
+                <!-- Tombol Menu Mobile (HP) -->
+                <div class="md:hidden">
+                    <button onclick="toggleMenu()" class="focus:outline-none text-white">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Dropdown (Muncul di HP) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-amber-800 px-4 py-4 space-y-3 border-t border-amber-600 shadow-inner">
+            <a href="#home" onclick="toggleMenu()" class="block hover:text-amber-300 py-2">Beranda</a>
+            <a href="#about" onclick="toggleMenu()" class="block hover:text-amber-300 py-2">Tentang</a>
+            <a href="#wisata" onclick="toggleMenu()" class="block hover:text-amber-300 py-2">Wisata</a>
+            <a href="#kuliner" onclick="toggleMenu()" class="block hover:text-amber-300 py-2">Kuliner</a>
+            <a href="#contact" onclick="toggleMenu()" class="block hover:text-amber-300 py-2 font-bold">Kontak</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (HALAMAN UTAMA) -->
+    <section id="home" class="relative bg-amber-900 text-white py-32 overflow-hidden flex items-center min-h-[80vh]">
+        <!-- BACKGROUND IMAGE -->
+        <div class="absolute inset-0 z-0">
+            <!-- ========================================================================= -->
+            <!-- CARA GANTI FOTO BACKGROUND UTAMA: -->
+            <!-- Ganti link di dalam src="..." di bawah ini dengan link foto Anda sendiri -->
+            <!-- ========================================================================= -->
+            <img 
+                src="https://ik.imagekit.io/tvlk/image/imageResource/2024/09/12/1726110595651-889049ce00935b02f5affe2db01a44e6.jpeg?tr=q-75" 
+                alt="Pemandangan Cirebon" 
+                class="w-full h-full object-cover opacity-40"
+            >
+            <div class="absolute inset-0 bg-gradient-to-r from-amber-900/90 to-amber-800/60"></div>
+        </div>
+
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <div class="inline-block mb-4 px-4 py-1 bg-amber-700/50 rounded-full border border-amber-500/50 backdrop-blur-sm">
+                <span class="text-amber-200 text-sm tracking-widest uppercase font-semibold">Kota Wali & Kota Udang</span>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                Sugeng Rawuh ning <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-white">Cirebon</span>
+            </h1>
+            <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto text-amber-100 leading-relaxed">
+                Menjelajahi keunikan budaya Pesisir Utara Jawa. Nikmati pesona Batik Mega Mendung, sejarah Keraton, dan lezatnya Empal Gentong.
+            </p>
+            <a href="#wisata" class="inline-flex items-center bg-amber-500 hover:bg-amber-400 text-white font-bold py-3 px-8 rounded-full transition transform hover:scale-105 shadow-lg hover:shadow-amber-500/30">
+                Mulai Jelajah <i class="fa-solid fa-chevron-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- TENTANG SECTION -->
+    <section id="about" class="py-20 bg-white relative overflow-hidden">
+        <div class="container mx-auto px-4">
+           <div class="flex flex-col md:flex-row items-center gap-12">
+             
+             <!-- FOTO TENTANG -->
+             <div class="w-full md:w-1/2 relative">
+                <div class="absolute -top-4 -left-4 w-full h-full border-2 border-amber-400 rounded-2xl z-0 transform translate-x-2 translate-y-2"></div>
+                <!-- ========================================================================= -->
+                <!-- CARA GANTI FOTO TENTANG: -->
+                <!-- Ganti link di dalam src="..." di bawah ini -->
+                <!-- ========================================================================= -->
+                <img 
+                  src="https://ik.imagekit.io/tvlk/image/imageResource/2024/09/12/1726110595651-889049ce00935b02f5affe2db01a44e6.jpeg?tr=q-75" 
+                  alt="Budaya Cirebon" 
+                  class="rounded-2xl shadow-xl relative z-10 w-full object-cover aspect-video"
+                >
+             </div>
+             
+             <!-- TEKS TENTANG -->
+             <div class="w-full md:w-1/2">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6 border-l-4 border-amber-500 pl-4">
+                  Tentang Cirebon
+                </h2>
+                <p class="text-slate-600 leading-relaxed text-lg mb-4">
+                  Cirebon adalah permata sejarah di pesisir utara Jawa, tempat bertemunya budaya Sunda dan Jawa yang melahirkan warisan seni berkelas dunia. Dari motif Batik Mega Mendung yang ikonik hingga filosofi kehidupan yang tersirat dalam seni Tari Topeng dan kemegahan Keraton Kasepuhan, kota ini menawarkan wisata budaya yang mendalam. Cirebon bukan sekadar kota transit, melainkan saksi sejarah akulturasi budaya yang harmonis dan tetap lestari di tengah modernisasi.
+                </p>
+                <p class="text-slate-600 leading-relaxed text-lg mb-6">
+                  Pesona kota ini makin lengkap dengan ragam kulinernya yang melegenda dan kaya rempah. Wisatawan akan dimanjakan oleh aroma gurih Empal Gentong yang dimasak dalam kuali tanah liat, serta keunikan Nasi Jamblang beralas daun jati yang menambah cita rasa alami. Cirebon menyuguhkan paket lengkap pengalaman wisata yang memanjakan mata dengan seni, sekaligus memuaskan lidah dengan cita rasa otentik yang tak terlupakan.
+                </p>
+                <div class="flex gap-4 text-amber-700 font-semibold">
+                   <span class="flex items-center gap-2"><i class="fa-solid fa-circle text-xs text-amber-500"></i> Sejarah</span>
+                   <span class="flex items-center gap-2"><i class="fa-solid fa-circle text-xs text-amber-500"></i> Budaya</span>
+                   <span class="flex items-center gap-2"><i class="fa-solid fa-circle text-xs text-amber-500"></i> Kuliner</span>
+                </div>
+             </div>
+           </div>
+        </div>
+    </section>
+
+    <!-- WISATA SECTION -->
+    <section id="wisata" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 max-w-2xl mx-auto">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Destinasi Unggulan</h2>
+                <p class="text-slate-600">Tempat-tempat ikonik yang mencerminkan kejayaan masa lalu dan keindahan seni Cirebon.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- ITEM WISATA 1: KERATON KASEPUHAN -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition border-b-4 border-amber-600 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <!-- ===================================================== -->
+                        <!-- GANTI FOTO KERATON DI SINI (src="...") -->
+                        <!-- ===================================================== -->
+                        <img src="https://tse3.mm.bing.net/th/id/OIP.vTAFQRkIXdwiowyU7lMoWAHaE7?rs=1&pid=ImgDetMain&o=7&rm=3" 
+                             alt="Keraton Kasepuhan" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 p-2 rounded-full shadow-sm">
+                            <i class="fa-solid fa-monument text-amber-600"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Sejarah</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-3 mb-2">Keraton Kasepuhan</h3>
+                        <p class="text-slate-600 text-sm">Keraton tertua di Cirebon, pusat pemerintahan masa lampau dengan arsitektur perpaduan Jawa, Cina, dan Eropa.</p>
+                    </div>
+                </div>
+
+                <!-- ITEM WISATA 2: GUA SUNYARAGI -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition border-b-4 border-amber-600 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <!-- ===================================================== -->
+                        <!-- GANTI FOTO GUA SUNYARAGI DI SINI (src="...") -->
+                        <!-- ===================================================== -->
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.ogPDI5BnmnU3hMfUXRT5ngHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" 
+                             alt="Gua Sunyaragi" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 p-2 rounded-full shadow-sm">
+                            <i class="fa-solid fa-camera text-amber-600"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Wisata</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-3 mb-2">Gua Sunyaragi</h3>
+                        <p class="text-slate-600 text-sm">Situs bersejarah dari batu karang unik, tempat meditasi para Sultan dengan lorong bawah tanah yang misterius.</p>
+                    </div>
+                </div>
+
+                <!-- ITEM WISATA 3: BATIK TRUSMI -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition border-b-4 border-amber-600 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <!-- ===================================================== -->
+                        <!-- GANTI FOTO BATIK TRUSMI DI SINI (src="...") -->
+                        <!-- ===================================================== -->
+                        <img src="https://tse4.mm.bing.net/th/id/OIP.RtrgCxTcFNXrqs8SmVY0PwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" 
+                             alt="Batik Trusmi" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 p-2 rounded-full shadow-sm">
+                            <i class="fa-solid fa-shirt text-amber-600"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Budaya</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-3 mb-2">Batik Trusmi</h3>
+                        <p class="text-slate-600 text-sm">Pusat kerajinan batik khas Cirebon, rumah bagi motif Mega Mendung yang mendunia. Wajib untuk oleh-oleh.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- KULINER SECTION -->
+    <section id="kuliner" class="py-20 bg-amber-50 relative">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 max-w-2xl mx-auto">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Kuliner Khas</h2>
+                <p class="text-slate-600">Jangan mengaku pernah ke Cirebon kalau belum mencoba cita rasa otentik ini.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- KULINER 1: EMPAL GENTONG -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition border-b-4 border-amber-600 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <!-- ===================================================== -->
+                        <!-- GANTI FOTO EMPAL GENTONG DI SINI (src="...") -->
+                        <!-- ===================================================== -->
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.s9a5454DR9nDhB6yw4RoZQHaE7?rs=1&pid=ImgDetMain&o=7&rm=3" 
+                             alt="Empal Gentong" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 p-2 rounded-full shadow-sm">
+                            <i class="fa-solid fa-utensils text-amber-600"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Kuliner</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-3 mb-2">Empal Gentong</h3>
+                        <p class="text-slate-600 text-sm">Sup daging sapi bersantan yang dimasak dalam gentong tanah liat dengan kayu bakar. Gurih dan nikmat!</p>
+                    </div>
+                </div>
+
+                <!-- KULINER 2: NASI JAMBLANG -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition border-b-4 border-amber-600 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <!-- ===================================================== -->
+                        <!-- GANTI FOTO NASI JAMBLANG DI SINI (src="...") -->
+                        <!-- ===================================================== -->
+                        <img src="https://resepyou.com/wp-content/uploads/2022/12/Resep-Nasi-Jamblang-Cirebon.jpg" 
+                             alt="Nasi Jamblang" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 p-2 rounded-full shadow-sm">
+                            <i class="fa-solid fa-utensils text-amber-600"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Kuliner</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-3 mb-2">Nasi Jamblang</h3>
+                        <p class="text-slate-600 text-sm">Nasi bungkus daun jati yang harum, disajikan prasmanan dengan lauk cumi hitam, paru goreng, dan sambal.</p>
+                    </div>
+                </div>
+
+                <!-- KULINER 3: TAHU GEJROT -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition border-b-4 border-amber-600 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <!-- ===================================================== -->
+                        <!-- GANTI FOTO TAHU GEJROT DI SINI (src="...") -->
+                        <!-- ===================================================== -->
+                        <img src="https://thegorbalsla.com/wp-content/uploads/2019/04/Resep-Tahu-Gejrot-Cirebon.jpg" 
+                             alt="Tahu Gejrot" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 p-2 rounded-full shadow-sm">
+                            <i class="fa-solid fa-utensils text-amber-600"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Jajanan</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-3 mb-2">Tahu Gejrot</h3>
+                        <p class="text-slate-600 text-sm">Tahu goreng siram kuah gula merah pedas dengan bawang dan cabai rawit ulek kasar. Pedas nampol!</p>
+                    </div>
+                </div>
+
+                 <!-- KULINER 4: DOCANG -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition border-b-4 border-amber-600 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <!-- ===================================================== -->
+                        <!-- GANTI DOCANG DI SINI (src="...") -->
+                        <!-- ===================================================== -->
+                        <img src="https://tse4.mm.bing.net/th/id/OIP.8VJyYDH6zyWwrdVvzh7NiwHaE7?rs=1&pid=ImgDetMain&o=7&rm=3" 
+                             alt="Docang" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 p-2 rounded-full shadow-sm">
+                            <i class="fa-solid fa-utensils text-amber-600"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Jajanan</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-3 mb-2">Docang</h3>
+                        <p class="text-slate-600 text-sm">Lontong pulen dan daun singkong rebus, disiram kuah santan kental gurih serta sambal kacang pedas yang medok.</p>
+                    </div>
+                </div>
+
+                 <!-- KULINER 5: TAHU PETIS -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition border-b-4 border-amber-600 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <!-- ===================================================== -->
+                        <!-- GANTI TAHU PETIS DI SINI (src="...") -->
+                        <!-- ===================================================== -->
+                        <img src="https://awsimages.detik.net.id/community/media/visual/2018/11/10/4d19bc19-1943-45de-8403-3eeaa1ec299d.jpeg?w=700&q=90" 
+                             alt="Tahu Petis" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 p-2 rounded-full shadow-sm">
+                            <i class="fa-solid fa-utensils text-amber-600"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Jajanan</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-3 mb-2">Tahu Petis</h3>
+                        <p class="text-slate-600 text-sm">Tahu goreng renyah berisi adonan petis udang hitam yang gurih pekat, nikmat dicocol sambal pedas.</p>
+                    </div>
+                </div>
+
+                 <!-- KULINER 6: KERUPUK MELINJO -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition border-b-4 border-amber-600 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <!-- ===================================================== -->
+                        <!-- GANTI KRUPUK MELINJO DI SINI (src="...") -->
+                        <!-- ===================================================== -->
+                        <img src="https://4.bp.blogspot.com/-9YWDvyUmz58/VaFETVEdbQI/AAAAAAAAAV4/JrzDzZlOJPE/s1600/13.jpg" 
+                             alt="Krupuk Melinjo" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 p-2 rounded-full shadow-sm">
+                            <i class="fa-solid fa-utensils text-amber-600"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Jajanan</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-3 mb-2">Krupuk Melinjo</h3>
+                        <p class="text-slate-600 text-sm">Biji melinjo tumbuk yang digoreng super renyah, dengan rasa gurih dan sensasi pahit (getir) khas Cirebon yang bikin nagih.</p>
+                    </div>
+                </div>
+             </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-4xl mx-auto bg-slate-800/80 backdrop-blur-md rounded-2xl p-8 md:p-12 shadow-2xl border border-slate-700">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold mb-4">Hubungi Kami</h2>
+                    <p class="text-slate-400">Ingin info lebih lanjut atau paket wisata Cirebon? Kami siap membantu.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Kotak Telepon -->
+                    <div class="bg-slate-700/50 p-6 rounded-xl flex items-center space-x-4 border border-slate-600">
+                        <div class="bg-green-500 p-3 rounded-full shadow-lg">
+                            <i class="fa-solid fa-phone text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-slate-400 text-xs uppercase tracking-wider mb-1">Telepon / WhatsApp</p>
+                            <p class="text-xl font-bold text-white">0838-3612-9891</p>
+                        </div>
+                    </div>
+
+                    <!-- Kotak Email -->
+                    <div class="bg-slate-700/50 p-6 rounded-xl flex items-center space-x-4 border border-slate-600">
+                        <div class="bg-blue-500 p-3 rounded-full shadow-lg">
+                            <i class="fa-solid fa-envelope text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-slate-400 text-xs uppercase tracking-wider mb-1">Email</p>
+                            <p class="text-lg font-bold text-white break-all">dedelena59@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 text-center">
+                    <a href="https://wa.me/6283836129891" target="_blank" class="inline-flex items-center bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-full shadow-lg transition transform hover:-translate-y-1">
+                        <i class="fa-brands fa-whatsapp text-2xl mr-2"></i>
+                        Chat via WhatsApp Sekarang
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-500 py-10 border-t border-slate-900">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-6">
+                <span class="text-2xl font-bold font-serif text-slate-300">Cirebon<span class="text-amber-600">Jeh</span></span>
+            </div>
+            <p class="mb-6 text-slate-400 max-w-md mx-auto">
+                Mempromosikan keindahan pariwisata dan kekayaan kuliner Kota Cirebon kepada dunia.
+            </p>
+            
+            <div class="border-t border-slate-900 pt-8 flex flex-col md:flex-row justify-center items-center gap-4 text-sm">
+                <p>&copy; CIREBON NJEHH</p>
+                <span class="hidden md:inline text-slate-800">•</span>
+                
+                <!-- CREDIT EDITOR -->
+                <div class="flex items-center gap-2 bg-slate-900 px-4 py-2 rounded-full border border-slate-800">
+                    <i class="fa-solid fa-user text-amber-500"></i>
+                    <span class="text-slate-300 font-medium">Editor: <span class="text-amber-500 font-bold">Dede Lena</span></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT UNTUK MENU HP -->
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+    </script>
+
+</body>
+</html>
